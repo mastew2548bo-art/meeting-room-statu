@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สถานะการจองห้องประชุม</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+.header {
+    background: #1f6d8c;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* ตาราง */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #ccc;
+    text-align: center;
+    padding: 10px;
+}
+th {
+    background: #eee;
+}
+
+/* สถานะ */
+.free {
+    background: #c8e6c9;
+    color: #1b5e20;
+    font-weight: bold;
+}
+.busy {
+    background: #ffcdd2;
+    color: #b71c1c;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="header">ตารางสถานะการจองห้องประชุม (30 วัน)</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>วันที่</th>
+                <th>ห้องประชุม A</th>
+                <th>ห้องประชุม B</th>
+                <th>ห้องประชุม C</th>
+            </tr>
+        </thead>
+        <tbody id="bookingTable">
+            <!-- JavaScript จะสร้างตารางตรงนี้ -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+// -------------------------------
+// กำหนดข้อมูลการจอง (แก้ตรงนี้)
+// true = ถูกจอง | false = ว่าง
+// -------------------------------
+const roomStatus = {
+    A: [true, false, false, true, false],
+    B: [false, false, true, false, false],
+    C: [false, true, false, false, true]
+};
+
+const table = document.getElementById("bookingTable");
+const today = new Date();
+
+for (let i = 0; i < 30; i++) {
+    const date = new Date(today);
+    date.setDate(today.getDate() + i);
+
+    const row = document.createElement("tr");
+
+    const dateCell = document.createElement("td");
+    dateCell.textContent = date.toLocaleDateString("th-TH");
+    row.appendChild(dateCell);
+
+    ["A","B","C"].forEach(room => {
+        const cell = document.createElement("td");
+        const isBooked = roomStatus[room][i % roomStatus[room].length];
+
+        if (isBooked) {
+            cell.textContent = "❌ ถูกจอง";
+            cell.className = "busy";
+        } else {
+            cell.textContent = "✅ ว่าง";
+            cell.className = "free";
+        }
+        row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+}
+</script>
+</body>
+</html>
